@@ -6,6 +6,23 @@ JSONLens is a fast, privacy-first **online JSON formatter**, **JSON beautifier**
 
 **Live demo:** [https://shubhransh-gupta.github.io/jsonlens/](https://shubhransh-gupta.github.io/jsonlens/)
 
+## Screenshots
+
+### Format — JSON formatter, pretty print & tree viewer
+Paste JSON on the left, switch between Pretty, Tree, Diagram, Table, and Raw views on the right.
+
+![JSONLens format workspace — JSON formatter and pretty print viewer](./docs/images/format-workspace.png)
+
+### Manipulate — visual editor & format conversion
+Edit JSON in a tree, then convert to CSV, TypeScript, Swift, or Kotlin.
+
+![JSONLens manipulate mode — visual JSON editor and convert panel](./docs/images/manipulate-convert.png)
+
+### Postman — API client built in
+Send HTTP requests, import cURL, preview responses, and visualize JSON — with CORS auto-fallback.
+
+![JSONLens Postman client — send API requests and inspect responses](./docs/images/postman-client.png)
+
 ## Modes
 
 | Tab | What it does |
