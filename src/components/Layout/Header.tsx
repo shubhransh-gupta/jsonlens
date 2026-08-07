@@ -6,6 +6,8 @@ interface HeaderProps {
   onModeChange: (mode: AppMode) => void
   onOpenSettings: () => void
   onOpenCommandPalette: () => void
+  effectiveTheme: 'dark' | 'light'
+  onToggleTheme: () => void
 }
 
 const NAV_ITEMS: { mode: AppMode; label: string }[] = [
@@ -18,7 +20,7 @@ const NAV_ITEMS: { mode: AppMode; label: string }[] = [
   { mode: 'validate', label: 'Validate' },
 ]
 
-export function Header({ appMode, onModeChange, onOpenSettings, onOpenCommandPalette }: HeaderProps) {
+export function Header({ appMode, onModeChange, onOpenSettings, onOpenCommandPalette, effectiveTheme, onToggleTheme }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 glass border-b border-white/5">
       <div className="max-w-[1600px] mx-auto px-4 h-14 flex items-center justify-between">
@@ -54,6 +56,23 @@ export function Header({ appMode, onModeChange, onOpenSettings, onOpenCommandPal
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            title={effectiveTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            aria-label={effectiveTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            className="flex items-center justify-center w-8 h-8 rounded-md text-zinc-500 bg-white/[0.03] border border-white/5 hover:border-white/10 hover:text-zinc-300 transition-colors"
+          >
+            {effectiveTheme === 'light' ? (
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4" aria-hidden>
+                <path fillRule="evenodd" d="M7.455 2.004a.75.75 0 01.26.77 7 7 0 009.958 9.958.75.75 0 011.053-.853A.75.75 0 0018 10.5V10a8 8 0 00-8-8 8.003 8.003 0 00-5.544 2.004z" clipRule="evenodd" />
+              </svg>
+            ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4" aria-hidden>
+                <path d="M10 2a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2zM10 15a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 15zM10 7a3 3 0 100 6 3 3 0 000-6zM15.657 5.404a.75.75 0 10-1.06-1.06l-1.061 1.06a.75.75 0 001.06 1.06l1.06-1.06zM6.464 14.596a.75.75 0 10-1.06-1.06l-1.06 1.06a.75.75 0 001.06 1.06l1.06-1.06zM18 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0118 10zM5 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 015 10zM14.596 15.657a.75.75 0 001.06-1.06l-1.06-1.061a.75.75 0 10-1.06 1.06l1.06 1.06zM5.404 6.464a.75.75 0 001.06-1.06l-1.06-1.06a.75.75 0 10-1.061 1.06l1.06 1.06z" />
+              </svg>
+            )}
+          </button>
           <button
             type="button"
             onClick={onOpenCommandPalette}

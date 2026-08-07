@@ -29,6 +29,12 @@ function App() {
     }
   }, [jsonState])
 
+  const handleToggleTheme = useCallback(() => {
+    jsonState.updateSettings({
+      theme: jsonState.effectiveTheme === 'light' ? 'dark' : 'light',
+    })
+  }, [jsonState])
+
   const commands: Command[] = useMemo(() => [
     { id: 'format', label: 'Format JSON', icon: '✨', shortcut: '⌘↵', action: handleFormat },
     { id: 'minify', label: 'Minify JSON', icon: '↔', shortcut: '⌘⇧F', action: handleMinify },
@@ -97,6 +103,8 @@ function App() {
         onModeChange={setAppMode}
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenCommandPalette={() => setCommandOpen(true)}
+        effectiveTheme={jsonState.effectiveTheme}
+        onToggleTheme={handleToggleTheme}
       />
 
       {appMode === 'workspace' && <Hero />}
