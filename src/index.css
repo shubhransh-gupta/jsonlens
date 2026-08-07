@@ -324,3 +324,30 @@ html.light kbd {
 html.light [class*="bg-[var(--color-surface"] {
   background-color: var(--color-surface-raised) !important;
 }
+
+/* React Flow diagram */
+.react-flow__edge-text {
+  font-size: 10px;
+  font-weight: 600;
+  fill: #6366f1;
+}
+
+html.light .react-flow__edge-text {
+  fill: #4f46e5;
+}
+
+.diagram-dark .react-flow__controls-button {
+  background: #18181b;
+  border-color: #3f3f46;
+  fill: #a1a1aa;
+}
+
+.diagram-dark .react-flow__controls-button:hover {
+  background: #27272a;
+}
+
+.diagram-light .react-flow__controls-button {
+  background: #fff;
+  border-color: #e4e4e7;
+  fill: #71717a;
+}

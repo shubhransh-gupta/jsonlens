@@ -32,6 +32,7 @@ function App() {
   const commands: Command[] = useMemo(() => [
     { id: 'format', label: 'Format JSON', icon: '✨', shortcut: '⌘↵', action: handleFormat },
     { id: 'minify', label: 'Minify JSON', icon: '↔', shortcut: '⌘⇧F', action: handleMinify },
+    { id: 'diagram', label: 'Open Diagram View', icon: '🔗', action: () => jsonState.setViewMode('diagram') },
     { id: 'tree', label: 'Open Tree View', icon: '🌳', action: () => jsonState.setViewMode('tree') },
     { id: 'table', label: 'Open Table View', icon: '📊', action: () => jsonState.setViewMode('table') },
     { id: 'pretty', label: 'Open Pretty View', icon: '✨', action: () => jsonState.setViewMode('pretty') },

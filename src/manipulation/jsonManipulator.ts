@@ -16,6 +16,7 @@ function clone<T>(v: T): T {
 }
 
 export function getAtPath(root: JsonValue, path: string): JsonValue | undefined {
+  if (!path || path === 'root') return root
   const segments = parsePath(path)
   let current: JsonValue = root
   for (const seg of segments) {
@@ -161,4 +162,41 @@ export function getParentArrayPath(path: string): string | null {
     }
   }
   return null
+}
+
+export function setValueAtPath(root: JsonValue, path: string, value: JsonValue): JsonValue {
+  if (!path || path === 'root') return value
+  const result = clone(root)
+  setAtPath(result, path, value)
+  return result
+}
+
+export function addKeyAtPath(root: JsonValue, objectPath: string, key: string, value: JsonValue): JsonValue {
+  const result = clone(root)
+  const obj = getAtPath(result, objectPath)
+  if (obj !== null && typeof obj === 'object' && !Array.isArray(obj)) {
+    (obj as Record<string, JsonValue>)[key] = value
+  }
+  return result
+}
+
+export function addArrayItemAtPath(root: JsonValue, arrayPath: string, value: JsonValue): JsonValue {
+  const result = clone(root)
+  const arr = getAtPath(result, arrayPath)
+  if (Array.isArray(arr)) {
+    arr.push(value)
+  }
+  return result
+}
+
+export function parsePrimitiveInput(input: string): JsonValue {
+  const trimmed = input.trim()
+  if (trimmed === 'null') return null
+  if (trimmed === 'true') return true
+  if (trimmed === 'false') return false
+  if (/^-?\d+(\.\d+)?$/.test(trimmed)) return Number(trimmed)
+  if ((trimmed.startsWith('"') && trimmed.endsWith('"')) || (trimmed.startsWith("'") && trimmed.endsWith("'"))) {
+    return trimmed.slice(1, -1)
+  }
+  return trimmed
 }

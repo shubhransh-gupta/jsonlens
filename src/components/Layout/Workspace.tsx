@@ -20,6 +20,7 @@ import { ValidateView } from '../Validate/ValidateView'
 import { ManipulateView } from '../Manipulate/ManipulateView'
 import { ApiClientView } from '../RequestBuilder/ApiClientView'
 import { CodeGeneratorView } from '../RequestBuilder/CodeGeneratorView'
+import { DiagramView } from '../GraphView/DiagramView'
 import { Button } from '../common/Button'
 import { CopyButton } from '../common/CopyButton'
 
@@ -32,6 +33,7 @@ interface WorkspaceProps {
 const VIEW_TABS: { mode: ViewMode; label: string }[] = [
   { mode: 'pretty', label: 'Pretty' },
   { mode: 'tree', label: 'Tree' },
+  { mode: 'diagram', label: 'Diagram' },
   { mode: 'table', label: 'Table' },
   { mode: 'raw', label: 'Raw' },
 ]
@@ -41,7 +43,7 @@ const SAMPLE_OPTIONS: { key: SampleKey; label: string }[] = [
   { key: 'nested', label: 'Nested API Response' },
   { key: 'ecommerce', label: 'E-commerce Response' },
   { key: 'github', label: 'GitHub API Response' },
-  { key: 'complex', label: 'Complex Nested JSON' },
+  { key: 'fruits', label: 'Fruits (Diagram Demo)' },
   { key: 'large', label: 'Large Dataset' },
 ]
 
@@ -83,6 +85,10 @@ export function Workspace({ state, appMode, onAppModeChange }: WorkspaceProps) {
     const result = applyTransform(type, parseResult.data, getIndent())
     setInput(typeof result === 'string' ? result : formatOutput(result))
   }, [parseResult, getIndent, formatOutput, setInput])
+
+  const handleDiagramChange = useCallback((newData: typeof parseResult.data) => {
+    if (newData !== null) setInput(formatOutput(newData))
+  }, [formatOutput, setInput])
 
   const handleFileUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -307,6 +313,13 @@ export function Workspace({ state, appMode, onAppModeChange }: WorkspaceProps) {
                   />
                 )}
                 {viewMode === 'table' && <TableView data={parseResult.data} />}
+                {viewMode === 'diagram' && (
+                  <DiagramView
+                    data={parseResult.data}
+                    onChange={handleDiagramChange}
+                    theme={effectiveTheme}
+                  />
+                )}
                 {viewMode === 'raw' && <RawView raw={input} wrap={settings.wrap} />}
               </div>
             ) : parseResult.data !== null ? (
@@ -324,6 +337,13 @@ export function Workspace({ state, appMode, onAppModeChange }: WorkspaceProps) {
                   />
                 )}
                 {viewMode === 'table' && <TableView data={parseResult.data} />}
+                {viewMode === 'diagram' && (
+                  <DiagramView
+                    data={parseResult.data}
+                    onChange={handleDiagramChange}
+                    theme={effectiveTheme}
+                  />
+                )}
                 {viewMode === 'raw' && <RawView raw={input} wrap={settings.wrap} />}
               </>
             ) : null}
