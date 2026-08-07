@@ -19,6 +19,7 @@ import { CompareView } from '../Compare/CompareView'
 import { ValidateView } from '../Validate/ValidateView'
 import { ManipulateView } from '../Manipulate/ManipulateView'
 import { ApiClientView } from '../RequestBuilder/ApiClientView'
+import { CodeGeneratorView } from '../RequestBuilder/CodeGeneratorView'
 import { Button } from '../common/Button'
 import { CopyButton } from '../common/CopyButton'
 
@@ -98,7 +99,7 @@ export function Workspace({ state, appMode, onAppModeChange }: WorkspaceProps) {
   if (appMode === 'compare') return <CompareView />
   if (appMode === 'validate') return <ValidateView />
   if (appMode === 'manipulate') return <ManipulateView state={state} />
-  if (appMode === 'request') {
+  if (appMode === 'postman') {
     return (
       <ApiClientView
         onVisualize={(body) => {
@@ -108,6 +109,7 @@ export function Workspace({ state, appMode, onAppModeChange }: WorkspaceProps) {
       />
     )
   }
+  if (appMode === 'codegen') return <CodeGeneratorView />
   if (appMode === 'transform') {
     return (
       <div className="max-w-[1600px] mx-auto">
@@ -165,7 +167,7 @@ export function Workspace({ state, appMode, onAppModeChange }: WorkspaceProps) {
               <Button onClick={() => setInput('')}>Clear</Button>
               <CopyButton text={input} label="Copy" />
               <Button onClick={() => fileInputRef.current?.click()}>Upload</Button>
-              <Button onClick={() => onAppModeChange('request')}>API</Button>
+              <Button onClick={() => onAppModeChange('postman')}>Postman</Button>
               <input ref={fileInputRef} type="file" accept=".json,application/json" className="hidden" onChange={handleFileUpload} />
             </div>
           </div>

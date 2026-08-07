@@ -3,16 +3,12 @@ import { cn } from '../../utils/cn'
 import { JsonEditor } from '../Editor/JsonEditor'
 import { CopyButton } from '../common/CopyButton'
 import { Button } from '../common/Button'
-import { downloadFile } from '../../utils/download'
 import {
   type ApiRequest,
-  type CodeLanguage,
   type HttpMethod,
   HTTP_METHODS,
-  CODE_LANGUAGES,
   DEFAULT_REQUEST,
 } from '../../requestBuilder/types'
-import { generateCode, getFileExtension } from '../../requestBuilder/generators'
 import { parseCurl, requestToCurl } from '../../requestBuilder/parseCurl'
 import { useApiClient, formatResponseBody } from '../../hooks/useApiClient'
 import { formatBytes } from '../../parser/jsonParser'
@@ -21,7 +17,7 @@ interface ApiClientViewProps {
   onVisualize?: (body: string) => void
 }
 
-type RequestTab = 'headers' | 'body' | 'code' | 'history'
+type RequestTab = 'headers' | 'body' | 'history'
 type ResponseTab = 'body' | 'headers'
 
 const METHOD_COLORS: Record<string, string> = {
@@ -38,14 +34,12 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
   const [request, setRequest] = useState<ApiRequest>(DEFAULT_REQUEST)
   const [requestTab, setRequestTab] = useState<RequestTab>('headers')
   const [responseTab, setResponseTab] = useState<ResponseTab>('body')
-  const [language, setLanguage] = useState<CodeLanguage>('curl')
   const [showImport, setShowImport] = useState(false)
   const [curlInput, setCurlInput] = useState('')
   const [importError, setImportError] = useState('')
 
   const { send, loading, response, setResponse, history, clearHistory } = useApiClient()
 
-  const generated = useMemo(() => generateCode(request, language), [request, language])
   const formattedResponse = useMemo(
     () => (response?.body ? formatResponseBody(response.body) : ''),
     [response]
@@ -163,7 +157,7 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
         {/* Request panel */}
         <div className="flex flex-col glass rounded-xl overflow-hidden min-h-[420px]">
           <div className="flex items-center gap-1 px-3 py-2 border-b border-white/10">
-            {(['headers', 'body', 'code', 'history'] as RequestTab[]).map((tab) => (
+            {(['headers', 'body', 'history'] as RequestTab[]).map((tab) => (
               <button
                 key={tab}
                 type="button"
@@ -228,35 +222,6 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
               ) : (
                 <p className="text-sm text-zinc-500 italic">{request.method} requests typically have no body.</p>
               )
-            )}
-
-            {requestTab === 'code' && (
-              <div className="space-y-3">
-                <div className="flex flex-wrap gap-1">
-                  {CODE_LANGUAGES.map((lang) => (
-                    <button
-                      key={lang.id}
-                      type="button"
-                      onClick={() => setLanguage(lang.id)}
-                      className={cn(
-                        'toolbar-tab text-[11px]',
-                        language === lang.id ? 'toolbar-tab-active' : 'toolbar-tab-inactive'
-                      )}
-                    >
-                      {lang.label}
-                    </button>
-                  ))}
-                </div>
-                <pre className="mono text-[12px] leading-relaxed p-3 rounded-lg bg-black/20 border border-white/10 text-zinc-300 whitespace-pre-wrap overflow-auto max-h-[400px]">
-                  {generated}
-                </pre>
-                <div className="flex gap-2">
-                  <CopyButton text={generated} label="Copy Code" />
-                  <Button onClick={() => downloadFile(generated, `request.${getFileExtension(language)}`)}>
-                    Download
-                  </Button>
-                </div>
-              </div>
             )}
 
             {requestTab === 'history' && (
@@ -395,6 +360,3 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
     </div>
   )
 }
-
-// Re-export for backwards compat
-export { ApiClientView as RequestBuilderView }

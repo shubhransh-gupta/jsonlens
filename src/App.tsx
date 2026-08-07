@@ -36,7 +36,8 @@ function App() {
     { id: 'table', label: 'Open Table View', icon: '📊', action: () => jsonState.setViewMode('table') },
     { id: 'pretty', label: 'Open Pretty View', icon: '✨', action: () => jsonState.setViewMode('pretty') },
     { id: 'manipulate', label: 'Visual JSON Editor', icon: '✏', action: () => setAppMode('manipulate') },
-    { id: 'request', label: 'API Client', icon: '⚡', action: () => setAppMode('request') },
+    { id: 'postman', label: 'Postman', icon: '⚡', action: () => setAppMode('postman') },
+    { id: 'codegen', label: 'Request Code Generator', icon: '📝', action: () => setAppMode('codegen') },
     { id: 'compare', label: 'Compare JSON', icon: '⚖', action: () => setAppMode('compare') },
     { id: 'transform', label: 'Transform Tools', icon: '🔧', action: () => setAppMode('transform') },
     { id: 'validate', label: 'Validate JSON', icon: '✓', action: () => setAppMode('validate') },
@@ -108,13 +109,23 @@ function App() {
           </p>
         </div>
       )}
-      {appMode === 'request' && (
+      {appMode === 'postman' && (
         <div className="text-center py-4 px-4 animate-fade-in">
           <h1 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-100">
-            API client, built into JSONLens.
+            Postman, built into JSONLens.
           </h1>
           <p className="mt-1 text-sm text-zinc-500">
             Send requests, edit headers & body, import cURL — then visualize the JSON response.
+          </p>
+        </div>
+      )}
+      {appMode === 'codegen' && (
+        <div className="text-center py-4 px-4 animate-fade-in">
+          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-100">
+            Request Code Generator
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500">
+            Generate cURL, Swift, JavaScript, Python, Kotlin, Dart, and Go — no network calls.
           </p>
         </div>
       )}

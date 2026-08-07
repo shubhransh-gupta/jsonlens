@@ -11,7 +11,8 @@ interface HeaderProps {
 const NAV_ITEMS: { mode: AppMode; label: string }[] = [
   { mode: 'workspace', label: 'Format' },
   { mode: 'manipulate', label: 'Manipulate' },
-  { mode: 'request', label: 'API' },
+  { mode: 'postman', label: 'Postman' },
+  { mode: 'codegen', label: 'Code Gen' },
   { mode: 'compare', label: 'Compare' },
   { mode: 'transform', label: 'Transform' },
   { mode: 'validate', label: 'Validate' },
