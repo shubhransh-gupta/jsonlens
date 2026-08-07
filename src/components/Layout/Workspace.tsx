@@ -146,10 +146,10 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
           mobileTab !== 'input' && 'hidden md:flex'
         )}>
           <div className="flex items-center justify-between px-3 py-2 border-b border-white/5">
-            <span className="text-xs font-medium text-zinc-500 uppercase tracking-wider">Input</span>
+            <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Input</span>
             <div className="flex items-center gap-1 flex-wrap">
               <select
-                className="text-[11px] px-2 py-1 rounded bg-white/5 border border-white/10 text-zinc-400 outline-none"
+                className="toolbar-select"
                 defaultValue=""
                 onChange={(e) => {
                   if (e.target.value) setInput(getSampleJson(e.target.value as SampleKey))
@@ -226,10 +226,8 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
                   type="button"
                   onClick={() => setViewMode(mode)}
                   className={cn(
-                    'px-2.5 py-1 rounded-md text-xs font-medium transition-colors',
-                    viewMode === mode
-                      ? 'bg-indigo-500/20 text-indigo-300'
-                      : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5'
+                    'toolbar-tab',
+                    viewMode === mode ? 'toolbar-tab-active' : 'toolbar-tab-inactive'
                   )}
                 >
                   {label}
@@ -245,7 +243,7 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
                       const v = e.target.value
                       updateSettings({ indent: v === 'tab' ? 'tab' : Number(v) as 2 | 4 })
                     }}
-                    className="text-[11px] px-1.5 py-1 rounded bg-white/5 border border-white/10 text-zinc-400 outline-none"
+                    className="toolbar-select"
                   >
                     <option value="2">2 spaces</option>
                     <option value="4">4 spaces</option>
