@@ -1,8 +1,8 @@
-# JSONLens
+# JSONLens — Free Online JSON Formatter, Validator & Viewer
 
-> **See your JSON differently.**
+> **The all-in-one JSON playground for developers.** Format, validate, visualize, and edit JSON online — free, private, no signup.
 
-JSONLens is a fast, privacy-first JSON visualization and transformation playground for developers. Paste JSON, explore it visually, manipulate it, send API requests, and generate client code — no account, no backend, no tracking.
+JSONLens is a fast, privacy-first **online JSON formatter**, **JSON beautifier**, **JSON validator**, and **JSON viewer**. Paste JSON and instantly pretty print it, check syntax, explore a tree or diagram graph, compare diffs, minify, transform, send API requests, and generate client code — no account, no backend, no tracking.
 
 **Live demo:** [https://shubhransh-gupta.github.io/jsonlens/](https://shubhransh-gupta.github.io/jsonlens/)
 

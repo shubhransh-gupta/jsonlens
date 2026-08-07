@@ -3,7 +3,7 @@
   "private": false,
   "version": "1.0.0",
   "type": "module",
-  "description": "A fast, private JSON playground for developers — paste, format, explore, and visualize JSON.",
+  "description": "Free online JSON formatter, beautifier, validator & viewer. Pretty print, tree view, diagram, diff, minify, API client — 100% private, runs in browser.",
   "author": "Shubhransh Gupta",
   "license": "MIT",
   "repository": {

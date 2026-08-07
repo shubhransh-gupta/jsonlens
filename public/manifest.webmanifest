@@ -1,0 +1,20 @@
+{
+  "name": "JSONLens — Free JSON Formatter & Validator",
+  "short_name": "JSONLens",
+  "description": "Free online JSON formatter, validator, viewer and editor. Pretty print, tree view, diagram, diff and more.",
+  "start_url": "/jsonlens/",
+  "scope": "/jsonlens/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#6366f1",
+  "lang": "en",
+  "categories": ["developer", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

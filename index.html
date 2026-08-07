@@ -2,16 +2,153 @@
 <html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="JSONLens — A fast, private JSON playground for developers. Paste JSON. Format it. Explore it. Visualize it." />
-    <meta name="theme-color" content="#fafafa" />
-    <title>JSONLens — See your JSON differently</title>
+
+    <!-- Primary SEO -->
+    <title>JSONLens — Free Online JSON Formatter, Validator & Viewer</title>
+    <meta name="description" content="Free online JSON formatter, beautifier, validator, viewer & editor. Pretty print, tree view, diagram graph, diff, minify, API client & more. 100% private — runs in your browser. No signup." />
+    <meta name="keywords" content="json formatter, json beautifier, json validator, json viewer, json editor online, json pretty print, format json online, json checker, json parser, validate json, json tree viewer, json diagram, json diff, json minify, json to csv, online json tools, free json formatter, json crack alternative, dev json, api json viewer" />
+    <meta name="author" content="Shubhransh Gupta" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+    <link rel="canonical" href="https://shubhransh-gupta.github.io/jsonlens/" />
+
+    <!-- Open Graph (Facebook, LinkedIn, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JSONLens" />
+    <meta property="og:title" content="JSONLens — Free Online JSON Formatter, Validator & Viewer" />
+    <meta property="og:description" content="Format, validate, visualize & edit JSON online. Tree view, diagram graph, diff, minify, API client — all free, all private, all in your browser." />
+    <meta property="og:url" content="https://shubhransh-gupta.github.io/jsonlens/" />
+    <meta property="og:image" content="https://shubhransh-gupta.github.io/jsonlens/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JSONLens — Free Online JSON Formatter, Validator & Viewer" />
+    <meta name="twitter:description" content="Format, validate, visualize & edit JSON online. Free, private, runs in your browser." />
+    <meta name="twitter:image" content="https://shubhransh-gupta.github.io/jsonlens/og-image.svg" />
+
+    <!-- App & icons -->
+    <link rel="icon" type="image/svg+xml" href="/jsonlens/favicon.svg" />
+    <link rel="manifest" href="/jsonlens/manifest.webmanifest" />
+    <meta name="theme-color" content="#6366f1" />
+    <meta name="application-name" content="JSONLens" />
+    <meta name="apple-mobile-web-app-title" content="JSONLens" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Structured data: WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JSONLens",
+      "alternateName": ["JSON Lens", "JSON Formatter Online", "JSON Validator Online"],
+      "url": "https://shubhransh-gupta.github.io/jsonlens/",
+      "description": "Free online JSON formatter, beautifier, validator, viewer and editor. Pretty print, tree view, diagram graph, diff, minify, transform, and API client — 100% private, runs in your browser.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "softwareVersion": "1.0",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "JSON Formatter and Beautifier",
+        "JSON Validator and Checker",
+        "JSON Pretty Print",
+        "JSON Tree Viewer",
+        "JSON Diagram Graph Viewer",
+        "JSON Compare and Diff",
+        "JSON Minify and Transform",
+        "JSON to CSV Export",
+        "JSON Schema Validation",
+        "Visual JSON Editor",
+        "API Request Client",
+        "Code Generator"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Shubhransh Gupta",
+        "url": "https://github.com/shubhransh-gupta"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Shubhransh Gupta"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "en"
+    }
+    </script>
+
+    <!-- Structured data: FAQ (rich snippets) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I format JSON online for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste your JSON into JSONLens and click Format. JSONLens instantly pretty-prints and beautifies your JSON with syntax highlighting — no signup, no upload, 100% in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I validate JSON online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JSONLens validates JSON in real time as you type. Switch to the Validate tab for JSON Schema validation. Invalid JSON shows the exact line and column of the error."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is JSONLens free and private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. JSONLens is completely free and open source. Your JSON never leaves your browser — no accounts, no servers, no tracking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What JSON tools does JSONLens include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JSONLens includes a JSON formatter, beautifier, validator, tree viewer, diagram graph, table view, diff/compare tool, minifier, transformer, visual editor, API client, and code generator — all in one free online tool."
+          }
+        }
+      ]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <!-- Crawlable fallback for search engines & no-JS users -->
+    <noscript>
+      <div style="max-width:720px;margin:2rem auto;padding:1rem;font-family:system-ui,sans-serif">
+        <h1>JSONLens — Free Online JSON Formatter, Validator &amp; Viewer</h1>
+        <p>Format, beautify, validate, and visualize JSON online. JSONLens is a free JSON formatter, JSON checker, JSON pretty printer, tree viewer, diagram graph, diff tool, and API client — all running privately in your browser.</p>
+        <ul>
+          <li>JSON Formatter &amp; Beautifier — pretty print and minify</li>
+          <li>JSON Validator &amp; Checker — real-time syntax validation</li>
+          <li>JSON Tree Viewer &amp; Diagram Graph</li>
+          <li>JSON Compare &amp; Diff</li>
+          <li>JSON to CSV, TypeScript, Swift, Kotlin export</li>
+        </ul>
+        <p><a href="https://shubhransh-gupta.github.io/jsonlens/">Open JSONLens</a> — JavaScript required for full features.</p>
+      </div>
+    </noscript>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

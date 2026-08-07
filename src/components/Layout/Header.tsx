@@ -112,10 +112,10 @@ export function Hero() {
   return (
     <div className="text-center py-6 px-4 animate-fade-in">
       <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-zinc-100">
-        JSON, but actually readable.
+        Free Online JSON Formatter, Viewer &amp; Validator
       </h1>
-      <p className="mt-1.5 text-sm text-zinc-500">
-        A fast, private JSON playground for developers.
+      <p className="mt-1.5 text-sm text-zinc-500 max-w-xl mx-auto leading-relaxed">
+        Pretty print, validate, visualize &amp; edit JSON — tree view, diagram graph, diff, minify &amp; API client. 100% private, runs in your browser.
       </p>
     </div>
   )
