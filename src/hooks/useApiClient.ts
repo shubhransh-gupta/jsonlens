@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react'
 import type { ApiRequest } from '../requestBuilder/types'
 import { formatBytes } from '../parser/jsonParser'
+import { classifyFetchError } from '../utils/responseFormat'
 
 export interface ApiResponse {
   ok: boolean
@@ -48,10 +49,18 @@ export function sendApiRequest(req: ApiRequest): Promise<ApiResponse> {
     headerObj['Content-Type'] = 'application/json'
   }
 
+  // Accept any response type — JSON, HTML, XML, plain text
+  if (!Object.keys(headerObj).some((k) => k.toLowerCase() === 'accept')) {
+    headerObj['Accept'] = '*/*'
+  }
+
   return fetch(req.url, {
     method: req.method,
     headers: headerObj,
     body: hasBody ? req.body.trim() : undefined,
+    redirect: 'follow',
+    mode: 'cors',
+    credentials: 'omit',
   })
     .then(async (response) => {
       const duration = (performance.now() - start) / 1000
@@ -74,7 +83,6 @@ export function sendApiRequest(req: ApiRequest): Promise<ApiResponse> {
     .catch((err) => {
       const duration = (performance.now() - start) / 1000
       const message = err instanceof Error ? err.message : 'Request failed'
-      const isCors = message.includes('Failed to fetch') || message.includes('NetworkError')
       return {
         ok: false,
         status: 0,
@@ -83,19 +91,9 @@ export function sendApiRequest(req: ApiRequest): Promise<ApiResponse> {
         size: 0,
         headers: {},
         body: '',
-        error: isCors
-          ? "This API doesn't allow browser requests from this origin (CORS)."
-          : message,
+        error: classifyFetchError(message),
       }
     })
-}
-
-export function formatResponseBody(body: string): string {
-  try {
-    return JSON.stringify(JSON.parse(body), null, 2)
-  } catch {
-    return body
-  }
 }
 
 export function useApiClient() {

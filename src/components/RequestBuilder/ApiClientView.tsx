@@ -10,15 +10,17 @@ import {
   DEFAULT_REQUEST,
 } from '../../requestBuilder/types'
 import { parseCurl, requestToCurl } from '../../requestBuilder/parseCurl'
-import { useApiClient, formatResponseBody } from '../../hooks/useApiClient'
+import { useApiClient } from '../../hooks/useApiClient'
 import { formatBytes } from '../../parser/jsonParser'
+import { ResponseBodyPanel } from './ResponseBodyPanel'
+import { detectContentType, formatResponseBody } from '../../utils/responseFormat'
 
 interface ApiClientViewProps {
   onVisualize?: (body: string) => void
 }
 
 type RequestTab = 'headers' | 'body' | 'history'
-type ResponseTab = 'body' | 'headers'
+type ResponseTab = 'body' | 'preview' | 'headers'
 
 const METHOD_COLORS: Record<string, string> = {
   GET: 'text-green-400 border-green-500/40 bg-green-500/10',
@@ -40,14 +42,20 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
 
   const { send, loading, response, setResponse, history, clearHistory } = useApiClient()
 
-  const formattedResponse = useMemo(
-    () => (response?.body ? formatResponseBody(response.body) : ''),
-    [response]
-  )
-  const isJsonResponse = useMemo(() => {
-    if (!response?.body) return false
-    try { JSON.parse(response.body); return true } catch { return false }
+  const formattedResponse = useMemo(() => {
+    if (!response?.body) return ''
+    const type = detectContentType(response.body, response.headers)
+    return formatResponseBody(response.body, type)
   }, [response])
+
+  const responseContentType = useMemo(() => {
+    if (!response?.body) return 'empty' as const
+    return detectContentType(response.body, response.headers)
+  }, [response])
+
+  const isJsonResponse = responseContentType === 'json'
+  const isHtmlResponse = responseContentType === 'html'
+  const hasResponseBody = !!(response?.body?.trim())
 
   const updateHeader = (index: number, field: 'key' | 'value', val: string) => {
     setRequest((r) => {
@@ -67,7 +75,11 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
 
   const handleSend = useCallback(async () => {
     if (!request.url.trim()) return
-    await send(request)
+    const result = await send(request)
+    if (result.body) {
+      const ct = detectContentType(result.body, result.headers)
+      setResponseTab(ct === 'html' ? 'preview' : 'body')
+    }
     setRequestTab('headers')
   }, [request, send])
 
@@ -87,6 +99,10 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
     setRequest(entry.request)
     setResponse(entry.response)
     setRequestTab('headers')
+    if (entry.response.body) {
+      const ct = detectContentType(entry.response.body, entry.response.headers)
+      setResponseTab(ct === 'html' ? 'preview' : 'body')
+    }
   }
 
   const showBody = !['GET', 'HEAD'].includes(request.method)
@@ -302,24 +318,40 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
 
           {response && !loading && (
             <>
-              {response.error && !response.body && (
-                <div className="mx-4 mt-4 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+              {response.error && (
+                <div className={cn(
+                  'mx-4 mt-4 px-4 py-3 rounded-lg border text-sm',
+                  hasResponseBody
+                    ? 'bg-amber-500/10 border-amber-500/20 text-amber-300'
+                    : 'bg-red-500/10 border-red-500/20 text-red-400'
+                )}>
                   {response.error}
+                  {hasResponseBody && (
+                    <span className="block text-xs mt-1 opacity-80">
+                      Response body received — see below.
+                    </span>
+                  )}
                 </div>
               )}
 
-              <div className="flex items-center gap-1 px-3 py-2 border-b border-white/10">
-                {(['body', 'headers'] as ResponseTab[]).map((tab) => (
+              {(hasResponseBody || Object.keys(response.headers).length > 0) && (
+              <>
+              <div className="flex items-center gap-1 px-3 py-2 border-b border-white/10 flex-wrap">
+                {([
+                  { id: 'body' as const, label: 'Body' },
+                  ...(isHtmlResponse ? [{ id: 'preview' as const, label: 'Preview' }] : []),
+                  { id: 'headers' as const, label: 'Headers' },
+                ]).map(({ id, label }) => (
                   <button
-                    key={tab}
+                    key={id}
                     type="button"
-                    onClick={() => setResponseTab(tab)}
+                    onClick={() => setResponseTab(id)}
                     className={cn(
-                      'toolbar-tab capitalize',
-                      responseTab === tab ? 'toolbar-tab-active' : 'toolbar-tab-inactive'
+                      'toolbar-tab',
+                      responseTab === id ? 'toolbar-tab-active' : 'toolbar-tab-inactive'
                     )}
                   >
-                    {tab}
+                    {label}
                   </button>
                 ))}
                 <div className="ml-auto flex gap-1">
@@ -332,27 +364,37 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
                       Visualize in JSONLens
                     </Button>
                   )}
-                  <CopyButton text={formattedResponse || response.body} label="Copy" />
+                  {hasResponseBody && (
+                    <CopyButton text={formattedResponse || response.body} label="Copy" />
+                  )}
                 </div>
               </div>
 
               <div className="flex-1 min-h-0 overflow-auto">
-                {responseTab === 'body' ? (
-                  <pre className="mono text-[12px] leading-relaxed p-4 m-0 text-zinc-300 whitespace-pre-wrap">
-                    {formattedResponse || response.body || '(empty)'}
-                  </pre>
-                ) : (
+                {responseTab === 'headers' ? (
                   <div className="p-4 space-y-1">
-                    {Object.entries(response.headers).map(([k, v]) => (
-                      <div key={k} className="flex gap-2 text-xs font-mono">
-                        <span className="text-indigo-400 shrink-0">{k}</span>
-                        <span className="text-zinc-500">:</span>
-                        <span className="text-zinc-300 break-all">{v}</span>
-                      </div>
-                    ))}
+                    {Object.entries(response.headers).length === 0 ? (
+                      <p className="text-sm text-zinc-500 italic">No response headers</p>
+                    ) : (
+                      Object.entries(response.headers).map(([k, v]) => (
+                        <div key={k} className="flex gap-2 text-xs font-mono">
+                          <span className="text-indigo-400 shrink-0">{k}</span>
+                          <span className="text-zinc-500">:</span>
+                          <span className="text-zinc-300 break-all">{v}</span>
+                        </div>
+                      ))
+                    )}
                   </div>
+                ) : (
+                  <ResponseBodyPanel
+                    body={response.body}
+                    headers={response.headers}
+                    view={responseTab === 'preview' ? 'preview' : 'body'}
+                  />
                 )}
               </div>
+              </>
+              )}
             </>
           )}
         </div>
