@@ -50,7 +50,7 @@ function mergeGraphNodes(
   })
 }
 
-function DiagramFlow({ data, onChange, theme = 'dark' }: DiagramViewProps) {
+function DiagramFlow({ data, onChange, theme = 'light' }: DiagramViewProps) {
   const [selectedPath, setSelectedPath] = useState<string | null>(null)
   const [selectedTitle, setSelectedTitle] = useState('')
   const initialFitDone = useRef(false)

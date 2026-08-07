@@ -4,7 +4,7 @@ import type { JsonValue, ParseResult, JsonStats, TreeNode, Settings, ViewMode, T
 import { DEMO_JSON } from '../data/samples'
 
 const DEFAULT_SETTINGS: Settings = {
-  theme: 'dark',
+  theme: 'light',
   indent: 2,
   wrap: true,
   optimizedMode: false,

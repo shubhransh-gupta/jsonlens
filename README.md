@@ -69,7 +69,7 @@ Inspired by [JSON Crack](https://jsoncrack.com) — visualize nested JSON as con
 ### General
 
 - **Command Palette** — `⌘K` / `Ctrl+K` for quick actions (including Open Diagram View)
-- **Themes** — Dark (default), light, and system
+- **Themes** — Light (default), dark, and system
 - **100% Client-Side** — Your data never leaves your browser
 
 ## Quick Start
