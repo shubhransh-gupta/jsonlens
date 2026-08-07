@@ -12,8 +12,9 @@ export function layoutGraph(
   g.setGraph({ rankdir: direction, nodesep: 60, ranksep: 100, marginx: 40, marginy: 40 })
 
   nodes.forEach((node) => {
-    const height = estimateNodeHeight(node.data.rows)
-    g.setNode(node.id, { width: NODE_WIDTH, height })
+    const width = Number(node.style?.width) || NODE_WIDTH
+    const height = Number(node.style?.height) || estimateNodeHeight(node.data.rows)
+    g.setNode(node.id, { width, height })
   })
 
   edges.forEach((edge) => {
@@ -24,11 +25,12 @@ export function layoutGraph(
 
   return nodes.map((node) => {
     const pos = g.node(node.id)
-    const height = estimateNodeHeight(node.data.rows)
+    const width = Number(node.style?.width) || NODE_WIDTH
+    const height = Number(node.style?.height) || estimateNodeHeight(node.data.rows)
     return {
       ...node,
       position: {
-        x: pos.x - NODE_WIDTH / 2,
+        x: pos.x - width / 2,
         y: pos.y - height / 2,
       },
     }

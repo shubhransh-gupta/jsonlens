@@ -52,19 +52,15 @@ function buildPropPath(parentPath: string, key: string): string {
   return `${parentPath}.${key}`
 }
 
+function pathToNodeId(path: string): string {
+  return `n:${path}`
+}
+
 export function jsonToGraph(data: JsonValue): { nodes: Node<JsonGraphNodeData>[]; edges: Edge[]; truncated: boolean } {
   const nodes: Node<JsonGraphNodeData>[] = []
   const edges: Edge[] = []
-  let counter = 0
+  let nodeCount = 0
   let truncated = false
-
-  const nextId = () => {
-    if (counter >= MAX_NODES) {
-      truncated = true
-      return ''
-    }
-    return `g${counter++}`
-  }
 
   function walk(
     value: JsonValue,
@@ -76,8 +72,13 @@ export function jsonToGraph(data: JsonValue): { nodes: Node<JsonGraphNodeData>[]
     if (truncated) return ''
     if (value === null || typeof value !== 'object') return ''
 
-    const nodeId = nextId()
-    if (!nodeId) return ''
+    if (nodeCount >= MAX_NODES) {
+      truncated = true
+      return ''
+    }
+    nodeCount++
+
+    const nodeId = pathToNodeId(path)
 
     if (Array.isArray(value)) {
       const rows: GraphRow[] = [{
@@ -91,6 +92,9 @@ export function jsonToGraph(data: JsonValue): { nodes: Node<JsonGraphNodeData>[]
         id: nodeId,
         type: 'jsonNode',
         position: { x: 0, y: 0 },
+        draggable: true,
+        dragHandle: '.node-drag-handle',
+        style: { width: NODE_WIDTH, height: estimateNodeHeight(rows) },
         data: { path, title, rows },
       })
 
@@ -138,6 +142,9 @@ export function jsonToGraph(data: JsonValue): { nodes: Node<JsonGraphNodeData>[]
       id: nodeId,
       type: 'jsonNode',
       position: { x: 0, y: 0 },
+      draggable: true,
+      dragHandle: '.node-drag-handle',
+      style: { width: NODE_WIDTH, height: estimateNodeHeight(rows) },
       data: { path, title, rows },
     })
 
