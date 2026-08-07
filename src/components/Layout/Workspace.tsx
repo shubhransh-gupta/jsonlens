@@ -5,7 +5,6 @@ import type { JsonState } from '../../hooks/useJsonState'
 import { applyTransform, type TransformType } from '../../transformers'
 import { downloadFile } from '../../utils/download'
 import { getSampleJson, type SampleKey } from '../../data/samples'
-import { useUrlFetch } from '../../hooks/useUrlFetch'
 import { formatBytes } from '../../parser/jsonParser'
 import { JsonEditor } from '../Editor/JsonEditor'
 import { PrettyView } from '../PrettyView/PrettyView'
@@ -19,7 +18,7 @@ import { TransformPanel } from '../Transform/TransformToolbar'
 import { CompareView } from '../Compare/CompareView'
 import { ValidateView } from '../Validate/ValidateView'
 import { ManipulateView } from '../Manipulate/ManipulateView'
-import { RequestBuilderView } from '../RequestBuilder/RequestBuilderView'
+import { ApiClientView } from '../RequestBuilder/ApiClientView'
 import { Button } from '../common/Button'
 import { CopyButton } from '../common/CopyButton'
 
@@ -45,7 +44,7 @@ const SAMPLE_OPTIONS: { key: SampleKey; label: string }[] = [
   { key: 'large', label: 'Large Dataset' },
 ]
 
-export function Workspace({ state, appMode }: WorkspaceProps) {
+export function Workspace({ state, appMode, onAppModeChange }: WorkspaceProps) {
   const {
     input, setInput, viewMode, setViewMode,
     settings, updateSettings, parseResult, stats, tree,
@@ -61,9 +60,6 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
   const [showSearch, setShowSearch] = useState(false)
   const [mobileTab, setMobileTab] = useState<'input' | 'preview'>('input')
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const { fetchJson, loading: urlLoading, result: urlResult } = useUrlFetch()
-  const [urlInput, setUrlInput] = useState('')
-  const [showUrlImport, setShowUrlImport] = useState(false)
 
   const selectedNode: TreeNode | null = tree && selectedNodeId
     ? findNode(tree, selectedNodeId)
@@ -99,16 +95,19 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
     e.target.value = ''
   }, [setInput])
 
-  const handleUrlFetch = useCallback(async () => {
-    if (!urlInput.trim()) return
-    const data = await fetchJson(urlInput.trim())
-    if (data) setInput(formatOutput(data))
-  }, [urlInput, fetchJson, formatOutput, setInput])
-
   if (appMode === 'compare') return <CompareView />
   if (appMode === 'validate') return <ValidateView />
   if (appMode === 'manipulate') return <ManipulateView state={state} />
-  if (appMode === 'request') return <RequestBuilderView />
+  if (appMode === 'request') {
+    return (
+      <ApiClientView
+        onVisualize={(body) => {
+          setInput(body)
+          onAppModeChange('workspace')
+        }}
+      />
+    )
+  }
   if (appMode === 'transform') {
     return (
       <div className="max-w-[1600px] mx-auto">
@@ -166,35 +165,10 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
               <Button onClick={() => setInput('')}>Clear</Button>
               <CopyButton text={input} label="Copy" />
               <Button onClick={() => fileInputRef.current?.click()}>Upload</Button>
-              <Button onClick={() => setShowUrlImport(!showUrlImport)}>URL</Button>
+              <Button onClick={() => onAppModeChange('request')}>API</Button>
               <input ref={fileInputRef} type="file" accept=".json,application/json" className="hidden" onChange={handleFileUpload} />
             </div>
           </div>
-
-          {showUrlImport && (
-            <div className="px-3 py-2 border-b border-white/5 flex gap-2">
-              <input
-                type="url"
-                placeholder="https://api.example.com/data"
-                value={urlInput}
-                onChange={(e) => setUrlInput(e.target.value)}
-                className="flex-1 px-2.5 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs text-zinc-300 outline-none focus:border-indigo-500/50"
-              />
-              <Button onClick={handleUrlFetch} disabled={urlLoading}>
-                {urlLoading ? 'Fetching...' : 'Fetch'}
-              </Button>
-            </div>
-          )}
-          {urlResult && (
-            <div className={cn(
-              'px-3 py-1.5 text-xs border-b border-white/5',
-              urlResult.ok ? 'text-green-400' : 'text-red-400'
-            )}>
-              {urlResult.ok
-                ? `GET ${urlResult.status} ${urlResult.statusText} • ${urlResult.duration?.toFixed(2)}s • ${formatBytes(urlResult.size ?? 0)}`
-                : urlResult.error}
-            </div>
-          )}
 
           <div className="flex-1 min-h-[300px] lg:min-h-[400px]">
             {!input.trim() ? (
