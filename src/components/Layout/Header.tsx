@@ -61,15 +61,21 @@ export function Header({ appMode, onModeChange, onOpenSettings, onOpenCommandPal
             onClick={onToggleTheme}
             title={effectiveTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
             aria-label={effectiveTheme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-            className="flex items-center justify-center w-8 h-8 rounded-md text-zinc-500 bg-white/[0.03] border border-white/5 hover:border-white/10 hover:text-zinc-300 transition-colors"
+            className={cn(
+              'flex items-center justify-center w-8 h-8 rounded-md border transition-colors shrink-0',
+              effectiveTheme === 'light'
+                ? 'text-zinc-700 bg-zinc-100 border-zinc-200 hover:bg-zinc-200 hover:text-zinc-900'
+                : 'text-amber-300 bg-white/[0.03] border-white/10 hover:border-white/20 hover:text-amber-200'
+            )}
           >
             {effectiveTheme === 'light' ? (
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4" aria-hidden>
-                <path fillRule="evenodd" d="M7.455 2.004a.75.75 0 01.26.77 7 7 0 009.958 9.958.75.75 0 011.053-.853A.75.75 0 0018 10.5V10a8 8 0 00-8-8 8.003 8.003 0 00-5.544 2.004z" clipRule="evenodd" />
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-[18px] h-[18px]" aria-hidden>
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 1 0 9.79 9.79z" />
               </svg>
             ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4" aria-hidden>
-                <path d="M10 2a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2zM10 15a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 15zM10 7a3 3 0 100 6 3 3 0 000-6zM15.657 5.404a.75.75 0 10-1.06-1.06l-1.061 1.06a.75.75 0 001.06 1.06l1.06-1.06zM6.464 14.596a.75.75 0 10-1.06-1.06l-1.06 1.06a.75.75 0 001.06 1.06l1.06-1.06zM18 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0118 10zM5 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 015 10zM14.596 15.657a.75.75 0 001.06-1.06l-1.06-1.061a.75.75 0 10-1.06 1.06l1.06 1.06zM5.404 6.464a.75.75 0 001.06-1.06l-1.06-1.06a.75.75 0 10-1.061 1.06l1.06 1.06z" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-[18px] h-[18px]" aria-hidden>
+                <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
               </svg>
             )}
           </button>
