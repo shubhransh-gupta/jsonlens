@@ -40,7 +40,7 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
   const [curlInput, setCurlInput] = useState('')
   const [importError, setImportError] = useState('')
 
-  const { send, loading, response, setResponse, history, clearHistory } = useApiClient()
+  const { send, loading, response, setResponse, history, clearHistory, corsMode, setCorsMode } = useApiClient()
 
   const formattedResponse = useMemo(() => {
     if (!response?.body) return ''
@@ -147,6 +147,17 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
 
           <Button onClick={() => setShowImport(!showImport)}>Import cURL</Button>
           <CopyButton text={requestToCurl(request)} label="Copy cURL" />
+
+          <select
+            value={corsMode}
+            onChange={(e) => setCorsMode(e.target.value as typeof corsMode)}
+            title="Auto tries direct first, then CORS proxy if blocked"
+            className="px-2.5 py-2 rounded-lg bg-white/[0.06] border border-white/15 text-xs text-zinc-400 outline-none focus:border-indigo-500/50"
+          >
+            <option value="auto">CORS: Auto</option>
+            <option value="direct">CORS: Direct</option>
+            <option value="proxy">CORS: Proxy</option>
+          </select>
         </div>
 
         {showImport && (
@@ -287,7 +298,12 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
           <div className="px-3 py-2 border-b border-white/10 flex items-center justify-between flex-wrap gap-2">
             <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Response</span>
             {response && (
-              <div className="flex items-center gap-3 text-xs font-mono">
+              <div className="flex items-center gap-3 text-xs font-mono flex-wrap">
+                {response.viaProxy && (
+                  <span className="text-amber-400/90 bg-amber-500/10 px-2 py-0.5 rounded" title="Fetched via third-party CORS proxy">
+                    via {response.proxyName || 'proxy'}
+                  </span>
+                )}
                 <span className={cn(
                   'font-bold px-2 py-0.5 rounded',
                   response.ok ? 'text-green-400 bg-green-500/10' : 'text-red-400 bg-red-500/10'
@@ -305,7 +321,7 @@ export function ApiClientView({ onVisualize }: ApiClientViewProps) {
               <div className="text-4xl mb-3 opacity-20">⚡</div>
               <p className="text-zinc-400 text-sm font-medium">Send a request to see the response</p>
               <p className="text-zinc-600 text-xs mt-1 max-w-xs">
-                Configure method, URL, headers & body — then hit Send. Subject to browser CORS rules.
+                Configure method, URL, headers & body — then hit Send. Auto mode uses a CORS proxy when the browser blocks the request.
               </p>
             </div>
           )}
