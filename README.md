@@ -2,27 +2,62 @@
 
 > **See your JSON differently.**
 
-JSONLens is a fast, privacy-first JSON visualization and transformation playground for developers. Paste JSON and instantly understand it — no account, no backend, no tracking.
+JSONLens is a fast, privacy-first JSON visualization and transformation playground for developers. Paste JSON, explore it visually, manipulate it, send API requests, and generate client code — no account, no backend, no tracking.
 
 **Live demo:** [https://shubhransh-gupta.github.io/jsonlens/](https://shubhransh-gupta.github.io/jsonlens/)
 
+## Modes
+
+| Tab | What it does |
+|-----|--------------|
+| **Format** | Two-pane editor with Pretty, Tree, Table, and Raw views |
+| **Manipulate** | Visual JSON editing — delete, rename, filter, flatten — plus format conversion |
+| **Postman** | Send HTTP requests from the browser with response inspection |
+| **Code Gen** | Build an API request and export code (no network calls) |
+| **Compare** | Side-by-side JSON diff with added/removed/changed highlighting |
+| **Transform** | Minify, sort keys, flatten/unflatten, remove nulls, escape/unescape |
+| **Validate** | Real-time JSON validation with optional JSON Schema support |
+
 ## Features
+
+### Format workspace
 
 - **Pretty Print** — Beautifully formatted JSON with syntax highlighting
 - **Tree View** — Interactive expandable tree with copy path/value/JSON actions
 - **Table View** — Auto-convert arrays to sortable, searchable tables with CSV export
 - **Raw View** — See your input exactly as pasted
-- **Transform Tools** — Minify, sort keys, flatten/unflatten, remove nulls, escape/unescape
-- **Compare Mode** — Side-by-side JSON diff with added/removed/changed highlighting
-- **Validation** — Real-time JSON validation with optional JSON Schema support
 - **Search** — Find keys and values across the tree
 - **Statistics** — Keys, arrays, depth, size, and type counts
 - **Depth Map** — Visual nesting representation
-- **Command Palette** — `⌘K` / `Ctrl+K` for quick actions
 - **URL Import** — Fetch JSON from APIs (CORS permitting)
 - **Large JSON** — Virtualized rendering for big payloads
+
+### Manipulate
+
+- **Visual editing** — Delete nodes, rename keys, and filter arrays in the tree
+- **Convert** — Export JSON to CSV, TypeScript interfaces, Swift structs, or Kotlin data classes
+
+### Postman (API client)
+
+- **Send requests** — GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS with custom headers and body
+- **cURL import/export** — Paste a cURL command or copy the current request as cURL
+- **Response inspection** — Status, timing, size, headers, and formatted body
+- **HTML preview** — When an API returns HTML, view a rendered preview or raw source
+- **JSON / XML / text** — Auto-detects content type and formats accordingly
+- **Visualize in JSONLens** — Send a JSON response straight into the Format workspace
+- **Request history** — Re-run recent requests from the history tab
+
+### Code Gen
+
+- **Multi-language export** — cURL, JavaScript fetch, Python requests, Go, Kotlin, Dart, Swift (URLSession & async/await)
+- **Client-side only** — Generates code without making network requests
+- **cURL import** — Start from an existing cURL command
+
+### General
+
+- **Command Palette** — `⌘K` / `Ctrl+K` for quick actions
 - **Themes** — Dark (default), light, and system
-- **100% Client-Side** — Your JSON never leaves your browser
+- **100% Client-Side** — Your data never leaves your browser
 
 ## Quick Start
 
@@ -71,9 +106,9 @@ The repo includes a GitHub Actions workflow (`.github/workflows/deploy.yml`) tha
 
 ## Privacy
 
-🔒 **Your JSON stays in your browser.**
+🔒 **Your data stays in your browser.**
 
-No accounts. No uploads. No tracking of your JSON. URL fetching is subject to browser CORS rules — we do not proxy requests through a server.
+No accounts. No uploads. No tracking. API requests from the Postman tab and URL fetching in Format mode are subject to browser CORS rules — requests are sent directly from your browser, not proxied through a server.
 
 ## Contributing
 
@@ -82,3 +117,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+Built with ❤️ by [Shubhransh Gupta](https://github.com/shubhransh-gupta) as open source.
