@@ -10,7 +10,7 @@ JSONLens is a fast, privacy-first JSON visualization and transformation playgrou
 
 | Tab | What it does |
 |-----|--------------|
-| **Format** | Two-pane editor with Pretty, Tree, Table, and Raw views |
+| **Format** | Two-pane editor with Pretty, Tree, Diagram, Table, and Raw views |
 | **Manipulate** | Visual JSON editing — delete, rename, filter, flatten — plus format conversion |
 | **Postman** | Send HTTP requests from the browser with response inspection |
 | **Code Gen** | Build an API request and export code (no network calls) |
@@ -24,6 +24,7 @@ JSONLens is a fast, privacy-first JSON visualization and transformation playgrou
 
 - **Pretty Print** — Beautifully formatted JSON with syntax highlighting
 - **Tree View** — Interactive expandable tree with copy path/value/JSON actions
+- **Diagram View** — JSON Crack–style interactive ER graph with pan, zoom, and live editing
 - **Table View** — Auto-convert arrays to sortable, searchable tables with CSV export
 - **Raw View** — See your input exactly as pasted
 - **Search** — Find keys and values across the tree
@@ -31,6 +32,17 @@ JSONLens is a fast, privacy-first JSON visualization and transformation playgrou
 - **Depth Map** — Visual nesting representation
 - **URL Import** — Fetch JSON from APIs (CORS permitting)
 - **Large JSON** — Virtualized rendering for big payloads
+
+### Diagram (interactive graph)
+
+Inspired by [JSON Crack](https://jsoncrack.com) — visualize nested JSON as connected node graphs:
+
+- **ER-style layout** — Objects and arrays rendered as linked nodes with labeled edges
+- **Live sync** — Edit the graph and the JSON editor updates instantly (and vice versa)
+- **Click to edit** — Select a node to edit values, add properties, add array items, or delete keys
+- **Color previews** — Hex color values show inline swatches
+- **Canvas controls** — Pan, zoom, minimap, and fit-to-view
+- **Demo sample** — Load **Fruits (Diagram Demo)** from the examples dropdown to try it
 
 ### Manipulate
 
@@ -40,6 +52,7 @@ JSONLens is a fast, privacy-first JSON visualization and transformation playgrou
 ### Postman (API client)
 
 - **Send requests** — GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS with custom headers and body
+- **CORS modes** — Auto (direct first, then CORS proxy fallback), Direct, or Proxy
 - **cURL import/export** — Paste a cURL command or copy the current request as cURL
 - **Response inspection** — Status, timing, size, headers, and formatted body
 - **HTML preview** — When an API returns HTML, view a rendered preview or raw source
@@ -55,7 +68,7 @@ JSONLens is a fast, privacy-first JSON visualization and transformation playgrou
 
 ### General
 
-- **Command Palette** — `⌘K` / `Ctrl+K` for quick actions
+- **Command Palette** — `⌘K` / `Ctrl+K` for quick actions (including Open Diagram View)
 - **Themes** — Dark (default), light, and system
 - **100% Client-Side** — Your data never leaves your browser
 
@@ -103,12 +116,13 @@ The repo includes a GitHub Actions workflow (`.github/workflows/deploy.yml`) tha
 - Tailwind CSS 4
 - CodeMirror 6
 - TanStack Virtual
+- React Flow + dagre (diagram layout)
 
 ## Privacy
 
 🔒 **Your data stays in your browser.**
 
-No accounts. No uploads. No tracking. API requests from the Postman tab and URL fetching in Format mode are subject to browser CORS rules — requests are sent directly from your browser, not proxied through a server.
+No accounts. No uploads. No tracking. API requests from the Postman tab are sent from your browser. **CORS: Auto** mode may route blocked requests through a third-party CORS proxy so you can read responses — use Direct mode if you prefer no proxy.
 
 ## Contributing
 
