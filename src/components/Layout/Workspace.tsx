@@ -19,6 +19,7 @@ import { TransformPanel } from '../Transform/TransformToolbar'
 import { CompareView } from '../Compare/CompareView'
 import { ValidateView } from '../Validate/ValidateView'
 import { ManipulateView } from '../Manipulate/ManipulateView'
+import { RequestBuilderView } from '../RequestBuilder/RequestBuilderView'
 import { Button } from '../common/Button'
 import { CopyButton } from '../common/CopyButton'
 
@@ -107,6 +108,7 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
   if (appMode === 'compare') return <CompareView />
   if (appMode === 'validate') return <ValidateView />
   if (appMode === 'manipulate') return <ManipulateView state={state} />
+  if (appMode === 'request') return <RequestBuilderView />
   if (appMode === 'transform') {
     return (
       <div className="max-w-[1600px] mx-auto">

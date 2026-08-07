@@ -36,6 +36,7 @@ function App() {
     { id: 'table', label: 'Open Table View', icon: '📊', action: () => jsonState.setViewMode('table') },
     { id: 'pretty', label: 'Open Pretty View', icon: '✨', action: () => jsonState.setViewMode('pretty') },
     { id: 'manipulate', label: 'Visual JSON Editor', icon: '✏', action: () => setAppMode('manipulate') },
+    { id: 'request', label: 'API Request Builder', icon: '🌐', action: () => setAppMode('request') },
     { id: 'compare', label: 'Compare JSON', icon: '⚖', action: () => setAppMode('compare') },
     { id: 'transform', label: 'Transform Tools', icon: '🔧', action: () => setAppMode('transform') },
     { id: 'validate', label: 'Validate JSON', icon: '✓', action: () => setAppMode('validate') },
@@ -104,6 +105,16 @@ function App() {
           </h1>
           <p className="mt-1 text-sm text-zinc-500">
             Delete, rename, filter, flatten — then convert to any format.
+          </p>
+        </div>
+      )}
+      {appMode === 'request' && (
+        <div className="text-center py-4 px-4 animate-fade-in">
+          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-100">
+            Build requests. Generate code.
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500">
+            A code-generation playground — no requests are ever sent.
           </p>
         </div>
       )}
