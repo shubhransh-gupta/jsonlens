@@ -35,6 +35,7 @@ function App() {
     { id: 'tree', label: 'Open Tree View', icon: '🌳', action: () => jsonState.setViewMode('tree') },
     { id: 'table', label: 'Open Table View', icon: '📊', action: () => jsonState.setViewMode('table') },
     { id: 'pretty', label: 'Open Pretty View', icon: '✨', action: () => jsonState.setViewMode('pretty') },
+    { id: 'manipulate', label: 'Visual JSON Editor', icon: '✏', action: () => setAppMode('manipulate') },
     { id: 'compare', label: 'Compare JSON', icon: '⚖', action: () => setAppMode('compare') },
     { id: 'transform', label: 'Transform Tools', icon: '🔧', action: () => setAppMode('transform') },
     { id: 'validate', label: 'Validate JSON', icon: '✓', action: () => setAppMode('validate') },
@@ -96,6 +97,16 @@ function App() {
       />
 
       {appMode === 'workspace' && <Hero />}
+      {appMode === 'manipulate' && (
+        <div className="text-center py-4 px-4 animate-fade-in">
+          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-100">
+            Visual JSON manipulation
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500">
+            Delete, rename, filter, flatten — then convert to any format.
+          </p>
+        </div>
+      )}
 
       <main className="flex-1">
         <Workspace state={jsonState} appMode={appMode} onAppModeChange={setAppMode} />

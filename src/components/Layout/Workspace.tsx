@@ -18,6 +18,7 @@ import { DepthMap } from '../DepthMap/DepthMap'
 import { TransformPanel } from '../Transform/TransformToolbar'
 import { CompareView } from '../Compare/CompareView'
 import { ValidateView } from '../Validate/ValidateView'
+import { ManipulateView } from '../Manipulate/ManipulateView'
 import { Button } from '../common/Button'
 import { CopyButton } from '../common/CopyButton'
 
@@ -50,7 +51,7 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
     largeJson, selectedNodeId, setSelectedNodeId,
     expandedNodes, toggleExpanded, expandAll, collapseAll,
     searchQuery, setSearchQuery, searchMatchIndex, setSearchMatchIndex,
-    getIndent, formatOutput,
+    getIndent, formatOutput, effectiveTheme,
   } = state
 
   const [showInspector, setShowInspector] = useState(true)
@@ -105,6 +106,7 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
 
   if (appMode === 'compare') return <CompareView />
   if (appMode === 'validate') return <ValidateView />
+  if (appMode === 'manipulate') return <ManipulateView state={state} />
   if (appMode === 'transform') {
     return (
       <div className="max-w-[1600px] mx-auto">
@@ -203,7 +205,7 @@ export function Workspace({ state, appMode }: WorkspaceProps) {
                 value={input}
                 onChange={setInput}
                 error={parseResult.valid ? null : parseResult.error}
-                theme={settings.theme === 'light' ? 'light' : 'dark'}
+                theme={effectiveTheme}
               />
             )}
           </div>

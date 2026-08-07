@@ -10,7 +10,7 @@ interface HeaderProps {
 
 const NAV_ITEMS: { mode: AppMode; label: string }[] = [
   { mode: 'workspace', label: 'Format' },
-  { mode: 'workspace', label: 'Tree' },
+  { mode: 'manipulate', label: 'Manipulate' },
   { mode: 'compare', label: 'Compare' },
   { mode: 'transform', label: 'Transform' },
   { mode: 'validate', label: 'Validate' },
@@ -37,10 +37,10 @@ export function Header({ appMode, onModeChange, onOpenSettings, onOpenCommandPal
               <button
                 key={label}
                 type="button"
-                onClick={() => onModeChange(mode === 'workspace' && label !== 'Format' ? 'workspace' : mode)}
+                onClick={() => onModeChange(mode)}
                 className={cn(
                   'px-3 py-1.5 rounded-md text-xs font-medium transition-colors',
-                  (appMode === mode || (mode === 'workspace' && appMode === 'workspace'))
+                  appMode === mode
                     ? 'text-zinc-200 bg-white/5'
                     : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.03]'
                 )}

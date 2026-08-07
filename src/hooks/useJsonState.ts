@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { parseJson, computeStats, buildTree, isLargeJson } from '../parser/jsonParser'
-import type { JsonValue, ParseResult, JsonStats, TreeNode, Settings, ViewMode } from '../types'
+import type { JsonValue, ParseResult, JsonStats, TreeNode, Settings, ViewMode, ThemeMode } from '../types'
 import { DEMO_JSON } from '../data/samples'
 
 const DEFAULT_SETTINGS: Settings = {
@@ -18,10 +18,18 @@ function loadSettings(): Settings {
   return DEFAULT_SETTINGS
 }
 
+function resolveTheme(theme: ThemeMode): 'dark' | 'light' {
+  if (theme === 'system') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  }
+  return theme
+}
+
 export function useJsonState(initialJson = DEMO_JSON) {
   const [input, setInput] = useState(initialJson)
   const [viewMode, setViewMode] = useState<ViewMode>('pretty')
   const [settings, setSettings] = useState<Settings>(loadSettings)
+  const [effectiveTheme, setEffectiveTheme] = useState<'dark' | 'light'>(() => resolveTheme(loadSettings().theme))
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null)
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set(['root']))
   const [searchQuery, setSearchQuery] = useState('')
@@ -46,12 +54,20 @@ export function useJsonState(initialJson = DEMO_JSON) {
   }, [settings])
 
   useEffect(() => {
-    const root = document.documentElement
-    const theme = settings.theme === 'system'
-      ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-      : settings.theme
-    root.classList.toggle('light', theme === 'light')
-    root.classList.toggle('dark', theme === 'dark')
+    const apply = () => {
+      const resolved = resolveTheme(settings.theme)
+      setEffectiveTheme(resolved)
+      const root = document.documentElement
+      root.classList.toggle('light', resolved === 'light')
+      root.classList.toggle('dark', resolved === 'dark')
+    }
+    apply()
+
+    if (settings.theme === 'system') {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)')
+      mq.addEventListener('change', apply)
+      return () => mq.removeEventListener('change', apply)
+    }
   }, [settings.theme])
 
   const updateSettings = useCallback((partial: Partial<Settings>) => {
@@ -97,6 +113,7 @@ export function useJsonState(initialJson = DEMO_JSON) {
     viewMode,
     setViewMode,
     settings,
+    effectiveTheme,
     updateSettings,
     parseResult,
     stats,

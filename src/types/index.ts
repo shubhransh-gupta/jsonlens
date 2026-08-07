@@ -3,7 +3,7 @@ export type JsonObject = { [key: string]: JsonValue }
 export type JsonArray = JsonValue[]
 
 export type ViewMode = 'pretty' | 'tree' | 'table' | 'raw'
-export type AppMode = 'workspace' | 'compare' | 'validate' | 'transform'
+export type AppMode = 'workspace' | 'compare' | 'validate' | 'transform' | 'manipulate'
 export type ThemeMode = 'dark' | 'light' | 'system'
 export type IndentMode = 2 | 4 | 'tab'
 

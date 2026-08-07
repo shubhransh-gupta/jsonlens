@@ -6,12 +6,14 @@ interface CopyButtonProps {
   text: string
   label?: string
   className?: string
+  disabled?: boolean
 }
 
-export function CopyButton({ text, label = 'Copy', className }: CopyButtonProps) {
+export function CopyButton({ text, label = 'Copy', className, disabled }: CopyButtonProps) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
+    if (disabled) return
     const ok = await copyToClipboard(text)
     if (ok) {
       setCopied(true)
@@ -20,7 +22,7 @@ export function CopyButton({ text, label = 'Copy', className }: CopyButtonProps)
   }
 
   return (
-    <Button onClick={handleCopy} className={className} variant="default">
+    <Button onClick={handleCopy} className={className} variant="default" disabled={disabled}>
       {copied ? '✓ Copied' : label}
     </Button>
   )
