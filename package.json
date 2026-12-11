@@ -10,7 +10,7 @@
     "type": "git",
     "url": "https://github.com/shubhransh-gupta/jsonlens.git"
   },
-  "homepage": "https://shubhransh-gupta.github.io/jsonlens/",
+  "homepage": "https://jsonlens-one.vercel.app/",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
