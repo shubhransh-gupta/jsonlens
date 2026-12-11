@@ -4,7 +4,7 @@
 
 JSONLens is a fast, privacy-first **online JSON formatter**, **JSON beautifier**, **JSON validator**, and **JSON viewer**. Paste JSON and instantly pretty print it, check syntax, explore a tree or diagram graph, compare diffs, minify, transform, send API requests, and generate client code — no account, no backend, no tracking.
 
-**Live demo:** [https://jsonlens-one.vercel.app/](https://jsonlens-one.vercel.app/)
+**Live demo:** [https://jsonlenses.vercel.app/](https://jsonlenses.vercel.app/)
 
 ## Screenshots
 
