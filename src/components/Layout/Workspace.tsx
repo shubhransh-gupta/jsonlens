@@ -2,7 +2,6 @@ import { useState, useCallback, useRef } from 'react'
 import { cn } from '../../utils/cn'
 import type { ViewMode, AppMode, TreeNode } from '../../types'
 import type { JsonState } from '../../hooks/useJsonState'
-import { applyTransform, type TransformType } from '../../transformers'
 import { downloadFile } from '../../utils/download'
 import { getSampleJson, type SampleKey } from '../../data/samples'
 import { formatBytes } from '../../parser/jsonParser'
@@ -14,7 +13,6 @@ import { TableView } from '../TableView/TableView'
 import { NodeInspector } from '../Inspector/NodeInspector'
 import { StatisticsPanel } from '../Statistics/StatisticsPanel'
 import { DepthMap } from '../DepthMap/DepthMap'
-import { TransformPanel } from '../Transform/TransformToolbar'
 import { CompareView } from '../Compare/CompareView'
 import { ValidateView } from '../Validate/ValidateView'
 import { ManipulateView } from '../Manipulate/ManipulateView'
@@ -55,7 +53,7 @@ export function Workspace({ state, appMode, onAppModeChange, contractStudioNode 
     largeJson, selectedNodeId, setSelectedNodeId,
     expandedNodes, toggleExpanded, expandAll, collapseAll,
     searchQuery, setSearchQuery, searchMatchIndex, setSearchMatchIndex,
-    getIndent, formatOutput, effectiveTheme,
+    formatOutput, effectiveTheme,
   } = state
 
   const [showInspector, setShowInspector] = useState(true)
@@ -80,12 +78,6 @@ export function Workspace({ state, appMode, onAppModeChange, contractStudioNode 
       setInput(JSON.stringify(parseResult.data))
     }
   }, [parseResult, setInput])
-
-  const handleTransform = useCallback((type: TransformType) => {
-    if (!parseResult.valid || parseResult.data === null) return
-    const result = applyTransform(type, parseResult.data, getIndent())
-    setInput(typeof result === 'string' ? result : formatOutput(result))
-  }, [parseResult, getIndent, formatOutput, setInput])
 
   const handleDiagramChange = useCallback((newData: typeof parseResult.data) => {
     if (newData !== null) setInput(formatOutput(newData))
@@ -118,16 +110,6 @@ export function Workspace({ state, appMode, onAppModeChange, contractStudioNode 
     )
   }
   if (appMode === 'codegen') return <CodeGeneratorView />
-  if (appMode === 'transform') {
-    return (
-      <div className="max-w-[1600px] mx-auto">
-        <TransformPanel
-          onTransform={handleTransform}
-          disabled={!parseResult.valid}
-        />
-      </div>
-    )
-  }
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 pb-4">

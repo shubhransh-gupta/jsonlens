@@ -17,7 +17,6 @@ const NAV_ITEMS: { mode: AppMode; label: string }[] = [
   { mode: 'postman', label: 'Postman' },
   { mode: 'codegen', label: 'Code Gen' },
   { mode: 'compare', label: 'Compare' },
-  { mode: 'transform', label: 'Transform' },
   { mode: 'validate', label: 'Validate' },
 ]
 

@@ -3,6 +3,7 @@ import { Header, Hero } from './components/Layout/Header'
 import { Footer } from './components/Layout/Footer'
 import { Workspace } from './components/Layout/Workspace'
 import { ContractStudio } from './components/ContractStudio/ContractStudio'
+import { SeasonalBackdrop } from './themes/seasonal/SeasonalBackdrop'
 import { CommandPalette, type Command } from './components/CommandPalette/CommandPalette'
 import { SettingsPanel } from './components/Settings/SettingsPanel'
 import { useJsonState } from './hooks/useJsonState'
@@ -248,7 +249,6 @@ function App() {
     { id: 'postman', label: 'Postman', icon: '⚡', action: () => setAppMode('postman') },
     { id: 'codegen', label: 'Request Code Generator', icon: '📝', action: () => setAppMode('codegen') },
     { id: 'compare', label: 'Compare JSON', icon: '⚖', action: () => setAppMode('compare') },
-    { id: 'transform', label: 'Transform Tools', icon: '🔧', action: () => setAppMode('transform') },
     { id: 'validate', label: 'Validate JSON', icon: '✓', action: () => setAppMode('validate') },
     {
       id: 'copy',
@@ -299,8 +299,10 @@ function App() {
   ])
 
   return (
-    <div className="min-h-screen gradient-bg flex flex-col">
-      <Header
+    <div className="relative min-h-screen gradient-bg flex flex-col">
+      <SeasonalBackdrop effectiveTheme={jsonState.effectiveTheme} />
+      <div className="relative z-10 flex-1 flex flex-col">
+        <Header
         appMode={appMode}
         onModeChange={setAppMode}
         onOpenSettings={() => setSettingsOpen(true)}
@@ -398,7 +400,8 @@ function App() {
         </ContractNodeContext.Provider>
       </main>
 
-      <Footer />
+        <Footer />
+      </div>
 
       <CommandPalette
         open={commandOpen}
