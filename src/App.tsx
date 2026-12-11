@@ -1,7 +1,6 @@
 import { useState, useCallback, useMemo } from 'react'
 import { Header, Hero } from './components/Layout/Header'
 import { Footer } from './components/Layout/Footer'
-import { SeoSection } from './components/Layout/SeoSection'
 import { Workspace } from './components/Layout/Workspace'
 import { CommandPalette, type Command } from './components/CommandPalette/CommandPalette'
 import { SettingsPanel } from './components/Settings/SettingsPanel'
@@ -145,7 +144,6 @@ function App() {
       </main>
 
       <Footer />
-      {appMode === 'workspace' && <SeoSection />}
 
       <CommandPalette
         open={commandOpen}
