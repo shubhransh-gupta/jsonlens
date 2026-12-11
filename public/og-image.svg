@@ -12,5 +12,5 @@
   <text x="80" y="220" font-family="system-ui,sans-serif" font-size="36" font-weight="600" fill="#e4e4e7">Free Online JSON Formatter, Validator &amp; Viewer</text>
   <text x="80" y="280" font-family="system-ui,sans-serif" font-size="24" fill="#a1a1aa">Pretty print · Validate · Tree view · Diagram · Diff · API client</text>
   <text x="80" y="330" font-family="system-ui,sans-serif" font-size="20" fill="#71717a">100% private  runs entirely in your browser</text>
-  <text x="80" y="560" font-family="system-ui,sans-serif" font-size="18" fill="#6366f1">shubhransh-gupta.github.io/jsonlens</text>
+  <text x="80" y="560" font-family="system-ui,sans-serif" font-size="18" fill="#6366f1">jsonlens-one.vercel.app</text>
 </svg>
