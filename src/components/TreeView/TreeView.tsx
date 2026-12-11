@@ -5,6 +5,7 @@ import type { TreeNode } from '../../types'
 import { cn } from '../../utils/cn'
 import { copyToClipboard } from '../../utils/clipboard'
 import { searchTree } from '../../parser/jsonParser'
+import { useContractNodeActions } from '../../contracts/ContractNodeContext'
 
 interface TreeViewProps {
   tree: TreeNode
@@ -72,6 +73,7 @@ export function TreeView({
   const parentRef = useRef<HTMLDivElement>(null)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const { pinnedPaths, commentCounts, onTogglePin, onOpenComment } = useContractNodeActions()
 
   const matches = useMemo(
     () => (searchQuery ? searchTree(tree, searchQuery) : []),
@@ -122,6 +124,9 @@ export function TreeView({
           const isMatch = matchIds.has(node.id)
           const isActiveMatch = activeMatchId === node.id
           const isHovered = hoveredId === node.id
+          const nodePath = node.jsonPath || '$'
+          const isPinned = pinnedPaths.has(nodePath)
+          const commentCount = commentCounts.get(nodePath) ?? 0
 
           return (
             <div
@@ -137,9 +142,10 @@ export function TreeView({
               className={cn(
                 'group flex items-center gap-1 px-2 rounded-md cursor-pointer transition-colors mono text-[13px]',
                 isSelected && 'bg-indigo-500/15 ring-1 ring-indigo-500/30',
+                isPinned && !isSelected && 'bg-amber-500/10 ring-1 ring-amber-500/25',
                 isActiveMatch && 'bg-indigo-500/20',
                 isMatch && !isActiveMatch && 'bg-yellow-500/10',
-                !isSelected && 'hover:bg-white/5'
+                !isSelected && !isPinned && 'hover:bg-white/5'
               )}
               onMouseEnter={() => setHoveredId(node.id)}
               onMouseLeave={() => setHoveredId(null)}
@@ -166,8 +172,47 @@ export function TreeView({
                   </span>
                 </>
               )}
+              {(isPinned || commentCount > 0) && (
+                <span className="flex items-center gap-1 ml-1 shrink-0 text-[10px]">
+                  {isPinned && (
+                    <span className="px-1 rounded bg-amber-500/20 text-amber-400" title="Pinned field">
+                      📌
+                    </span>
+                  )}
+                  {commentCount > 0 && (
+                    <span className="px-1 rounded bg-indigo-500/20 text-indigo-300" title={`${commentCount} comment(s)`}>
+                      💬 {commentCount}
+                    </span>
+                  )}
+                </span>
+              )}
               {(isHovered || isSelected) && (
                 <span className="ml-auto flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                  {onTogglePin && (
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); onTogglePin(nodePath) }}
+                      className={cn(
+                        'px-1.5 py-0.5 rounded text-[10px] transition-colors',
+                        isPinned
+                          ? 'bg-amber-500/20 text-amber-300'
+                          : 'bg-white/5 hover:bg-white/10 text-zinc-400'
+                      )}
+                      title={isPinned ? 'Unpin field' : 'Pin field'}
+                    >
+                      📌
+                    </button>
+                  )}
+                  {onOpenComment && (
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); onOpenComment(nodePath) }}
+                      className="px-1.5 py-0.5 rounded text-[10px] bg-white/5 hover:bg-white/10 text-zinc-400"
+                      title="Comment on field"
+                    >
+                      💬
+                    </button>
+                  )}
                   {(['value', 'path', 'json'] as const).map((t) => (
                     <button
                       key={t}
