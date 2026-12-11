@@ -1,0 +1,16 @@
+# JSONLens
+
+> Free, 100% browser-based JSON formatter, validator, visual tree/graph explorer, diff tool, API request builder, and code generator. Zero signup, zero tracking, zero server-side JSON storage.
+
+- **Live App:** https://jsonlenses.vercel.app/
+- **Source Code:** https://github.com/shubhransh-gupta/jsonlens
+- **License:** MIT
+
+## Core Capabilities
+- **Format, Beautify & Minify:** Instant pretty-printing and minification with syntax highlighting and error line/column diagnostics.
+- **Visualize & Explore:** Interactive Tree View, React Flow Diagram Graph, Table View, Statistics, and Depth Map.
+- **Visual JSON Manipulation:** Delete, rename, filter, flatten, and transform JSON payloads visually.
+- **Compare & Diff:** Side-by-side structural JSON diffing.
+- **Validate & Convert:** Real-time JSON syntax checking, JSON Schema validation, and export to CSV, TypeScript, Swift, Kotlin, Dart, and Go.
+- **Built-in API Client & Codegen:** Send HTTP requests, import cURL, inspect JSON responses, and generate client request code in 7 languages.
+- **Command Palette (`⌘K` / `Ctrl+K`):** Fast keyboard-first navigation across all modes and actions.

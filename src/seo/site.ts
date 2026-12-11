@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://jsonlens-one.vercel.app/'
+export const SITE_URL = 'https://jsonlenses.vercel.app/'
 export const SITE_NAME = 'JSONLens'
 export const SITE_TITLE = 'JSONLens — Free Online JSON Formatter, Validator & Viewer'
 export const SITE_DESCRIPTION =
