@@ -28,6 +28,7 @@ interface WorkspaceProps {
   state: JsonState
   appMode: AppMode
   onAppModeChange: (mode: AppMode) => void
+  contractStudioNode?: React.ReactNode
 }
 
 const VIEW_TABS: { mode: ViewMode; label: string }[] = [
@@ -47,7 +48,7 @@ const SAMPLE_OPTIONS: { key: SampleKey; label: string }[] = [
   { key: 'large', label: 'Large Dataset' },
 ]
 
-export function Workspace({ state, appMode, onAppModeChange }: WorkspaceProps) {
+export function Workspace({ state, appMode, onAppModeChange, contractStudioNode }: WorkspaceProps) {
   const {
     input, setInput, viewMode, setViewMode,
     settings, updateSettings, parseResult, stats, tree,
@@ -102,6 +103,7 @@ export function Workspace({ state, appMode, onAppModeChange }: WorkspaceProps) {
     e.target.value = ''
   }, [setInput])
 
+  if (appMode === 'contract' && contractStudioNode) return <>{contractStudioNode}</>
   if (appMode === 'compare') return <CompareView />
   if (appMode === 'validate') return <ValidateView />
   if (appMode === 'manipulate') return <ManipulateView state={state} />

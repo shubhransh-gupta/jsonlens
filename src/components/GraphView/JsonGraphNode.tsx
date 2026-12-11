@@ -3,6 +3,7 @@ import { Handle, Position, NodeResizer, type Node, type NodeProps } from '@xyflo
 import { cn } from '../../utils/cn'
 import type { JsonGraphNodeData, GraphRowType } from '../../graph/jsonToGraph'
 import { NODE_WIDTH, estimateNodeHeight } from '../../graph/jsonToGraph'
+import { useContractNodeActions } from '../../contracts/ContractNodeContext'
 
 export type JsonGraphNodeType = Node<JsonGraphNodeData, 'jsonNode'>
 
@@ -28,6 +29,10 @@ export const JsonGraphNode = memo(function JsonGraphNode({
 }: NodeProps<JsonGraphNodeType>) {
   const nodeWidth = width ?? NODE_WIDTH
   const nodeHeight = height ?? estimateNodeHeight(data.rows)
+  const { pinnedPaths, commentCounts, onTogglePin, onOpenComment } = useContractNodeActions()
+  const nodePath = data.path || '$'
+  const isNodePinned = pinnedPaths.has(nodePath)
+  const nodeCommentCount = commentCounts.get(nodePath) ?? 0
 
   return (
     <>
@@ -45,6 +50,7 @@ export const JsonGraphNode = memo(function JsonGraphNode({
           'rounded-lg border shadow-md overflow-hidden flex flex-col',
           'bg-white dark:bg-zinc-900',
           'border-zinc-200 dark:border-zinc-700',
+          isNodePinned && !selected && 'ring-2 ring-amber-400/70 border-amber-400/50',
           selected && 'ring-2 ring-indigo-500 border-indigo-500/50 shadow-indigo-500/20'
         )}
       >
@@ -55,6 +61,36 @@ export const JsonGraphNode = memo(function JsonGraphNode({
           <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wide truncate block flex-1">
             {data.title}
           </span>
+          {nodeCommentCount > 0 && (
+            <span className="px-1 py-0.5 rounded bg-indigo-500/15 text-indigo-400 text-[10px] font-medium shrink-0">
+              💬 {nodeCommentCount}
+            </span>
+          )}
+          {onTogglePin && (
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); onTogglePin(nodePath) }}
+              className={cn(
+                'px-1 py-0.5 rounded text-[10px] transition-colors shrink-0',
+                isNodePinned
+                  ? 'bg-amber-500/20 text-amber-500'
+                  : 'text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-700/60'
+              )}
+              title={isNodePinned ? 'Unpin node' : 'Pin node'}
+            >
+              📌
+            </button>
+          )}
+          {onOpenComment && (
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); onOpenComment(nodePath) }}
+              className="px-1 py-0.5 rounded text-[10px] text-zinc-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-700/60 shrink-0"
+              title="Comment on node"
+            >
+              💬
+            </button>
+          )}
         </div>
 
         <div className="py-1 overflow-auto flex-1 min-h-0">
